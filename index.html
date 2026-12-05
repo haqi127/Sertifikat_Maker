@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Studio Sertifikat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@500;700&family=Great+Vibes&family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: alat dua kolom — panel pengaturan bertahap di kiri, pratinjau + daftar kirim di kanan; satu kolom di ponsel */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --surface-2:#F6F8F7; --fg:#16201E; --muted:#5D6B68; --line:#D6DEDC;
+  --accent:#0E6B5C; --accent-fg:#FFFFFF; --accent-soft:#DCEFEA; --gold:#A87B22;
+  --ok:#1F7A3D; --ok-soft:#DFF2E5; --warn:#A35A00; --warn-soft:#FBEBD3; --bad:#B3261E; --bad-soft:#F9E0DE;
+  --wa:#1C8B4B;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1412; --surface:#161F1C; --surface-2:#1C2724; --fg:#E5ECEA; --muted:#97A7A3; --line:#2B3834;
+  --accent:#3DB79D; --accent-fg:#06231D; --accent-soft:#183A33; --gold:#D8AE58;
+  --ok:#6FD08F; --ok-soft:#173826; --warn:#F0B25A; --warn-soft:#3A2A12; --bad:#F2938C; --bad-soft:#3D1A18;
+  --wa:#4CCB7F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --surface:#161F1C; --surface-2:#1C2724; --fg:#E5ECEA; --muted:#97A7A3; --line:#2B3834;
+  --accent:#3DB79D; --accent-fg:#06231D; --accent-soft:#183A33; --gold:#D8AE58;
+  --ok:#6FD08F; --ok-soft:#173826; --warn:#F0B25A; --warn-soft:#3A2A12; --bad:#F2938C; --bad-soft:#3D1A18;
+  --wa:#4CCB7F; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-block:16px}
+h1{font-family:var(--font-display);font-size:1.6rem;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--gold)}
+.tagline{color:var(--muted);margin:0}
+main.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;padding-block:20px 48px;align-items:start}
+@media (max-width:920px){ main.wrap{grid-template-columns:minmax(0,1fr)} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.panel{position:sticky;top:12px}
+@media (max-width:920px){ .panel{position:static} }
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:600 13px var(--font-body);padding:12px 6px 10px;cursor:pointer;border-bottom:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab b{font:700 11px var(--font-body);letter-spacing:.08em;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] b{color:var(--accent)}
+.tab:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pane{padding:16px;display:flex;flex-direction:column;gap:14px}
+.pane h2{font:700 15px var(--font-body);margin:0}
+.hint{color:var(--muted);font-size:12.5px;margin:0}
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.style-btn{appearance:none;background:var(--surface-2);border:1.5px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;text-align:left;color:var(--fg);display:flex;flex-direction:column;gap:6px;font:600 12.5px var(--font-body)}
+.style-btn canvas{width:100%;height:auto;aspect-ratio:1754/1240;border-radius:4px;display:block;background:#fff}
+.style-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:12.5px;min-width:0}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],textarea{width:100%;font:400 14px var(--font-body);color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+textarea.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;min-height:200px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 > *{min-width:0}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+legend{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-btn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:3px 10px;font:500 12px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;font:600 13px var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+:root[data-theme="dark"] .btn.wa{color:#06231D}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.wa{color:#06231D} }
+.btn.sm{padding:5px 9px;font-size:12px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn svg{width:15px;height:15px;flex:none}
+.btn.xs{padding:1px 7px;font-size:12px;border-radius:6px}
+.logo-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mini{display:flex;gap:2px}
+.logo-prev.sig{width:110px;height:48px;background:#FFFFFF;color:#6B6B6B}
+.is-off{opacity:.45;pointer-events:none}
+.logo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo-prev{width:52px;height:52px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden;background:var(--surface-2);color:var(--muted);font-size:11px}
+.logo-prev img{max-width:100%;max-height:100%}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.check input{margin-top:3px}
+.stage{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.card-h h2{font:700 15px var(--font-body);margin:0}
+.pager{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.canvas-wrap{padding:16px;background:repeating-linear-gradient(45deg,var(--surface-2) 0 10px,var(--surface) 10px 20px)}
+#preview{width:100%;height:auto;max-width:100%;aspect-ratio:1754/1240;display:block;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08);border-radius:3px;background:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.bulk{display:flex;gap:8px;flex-wrap:wrap}
+.notice{margin:12px 16px 0;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:12.5px;line-height:1.5}
+.progress{height:6px;background:var(--surface-2);margin:12px 16px 0;border-radius:99px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.table-wrap{overflow-x:auto;padding:4px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;color:var(--muted);width:36px}
+tr.sel td{background:var(--accent-soft)}
+tbody tr{cursor:pointer}
+.phone{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.no{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+td.act{white-space:nowrap;text-align:right}
+td.act .btn + .btn{margin-left:6px}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.summary{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:50;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>Studio <span>Sertifikat</span></h1>
+  <p class="tagline">Buat sertifikat satu per satu atau sekaligus banyak, lalu kirim ke WhatsApp peserta.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="card panel" aria-label="Pengaturan sertifikat">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-gaya" aria-controls="pane-gaya" aria-selected="true"><b>1</b>Gaya</button>
+      <button class="tab" role="tab" id="tab-isi" aria-controls="pane-isi" aria-selected="false"><b>2</b>Isi</button>
+      <button class="tab" role="tab" id="tab-peserta" aria-controls="pane-peserta" aria-selected="false"><b>3</b>Peserta</button>
+      <button class="tab" role="tab" id="tab-pesan" aria-controls="pane-pesan" aria-selected="false"><b>4</b>Pesan WA</button>
+    </div>
+
+    <div class="pane" id="pane-gaya" role="tabpanel" aria-labelledby="tab-gaya">
+      <h2>Pilih gaya sertifikat</h2>
+      <div class="styles" id="styles"></div>
+      <fieldset>
+        <legend>Logo lembaga &amp; institusi terkait</legend>
+        <div class="logo-row" id="logoList"></div>
+        <div class="logo-row">
+          <label class="btn sm" for="logoInput" id="logoAdd">Tambah logo…</label>
+          <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple hidden>
+        </div>
+        <p class="hint">Maksimal 4 logo, tampil berjajar di bagian atas sesuai urutan. Atur urutan dengan tombol ‹ ›. PNG berlatar transparan hasilnya paling rapi.</p>
+      </fieldset>
+    </div>
+
+    <div class="pane" id="pane-isi" role="tabpanel" aria-labelledby="tab-isi" hidden>
+      <label class="f">Nama kegiatan <input type="text" id="f-acara"></label>
+      <div class="row2">
+        <label class="f">Judul <input type="text" id="f-judul"></label>
+        <label class="f">Sub judul <input type="text" id="f-sub"></label>
+      </div>
+      <div class="row2">
+        <label class="f">Format nomor <small>{no} = urutan</small><input type="text" id="f-nomor"></label>
+        <label class="f">Mulai dari nomor <input type="number" id="f-mulai" min="1" step="1"></label>
+      </div>
+      <label class="f">Kalimat pengantar <input type="text" id="f-pengantar"></label>
+      <label class="f">Keterangan <small>Bisa pakai {nama}, {peran}, {acara}, {nomor}</small><textarea id="f-deskripsi" rows="3"></textarea></label>
+      <label class="f">Tempat &amp; tanggal <input type="text" id="f-tempat"></label>
+      <label class="check"><input type="checkbox" id="ttdClean" checked> <span>Hapus latar putih tanda tangan secara otomatis (untuk hasil scan atau foto di kertas putih)</span></label>
+      <fieldset>
+        <legend>Penanda tangan 1</legend>
+        <div class="row2">
+          <label class="f">Jabatan <input type="text" id="f-s1j"></label>
+          <label class="f">Nama <input type="text" id="f-s1n"></label>
+        </div>
+        <div class="logo-row">
+          <div class="logo-prev sig" id="ttdPrev1">Tanpa TTD</div>
+          <label class="btn sm" for="ttdInput1">Unggah tanda tangan…</label>
+          <input type="file" id="ttdInput1" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="btn sm" type="button" id="ttdDel1" hidden>Hapus</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Penanda tangan 2 <small>(kosongkan jika tidak ada)</small></legend>
+        <div class="row2">
+          <label class="f">Jabatan <input type="text" id="f-s2j"></label>
+          <label class="f">Nama <input type="text" id="f-s2n"></label>
+        </div>
+        <div class="logo-row">
+          <div class="logo-prev sig" id="ttdPrev2">Tanpa TTD</div>
+          <label class="btn sm" for="ttdInput2">Unggah tanda tangan…</label>
+          <input type="file" id="ttdInput2" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="btn sm" type="button" id="ttdDel2" hidden>Hapus</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Penanda tangan 3 <small>(kosongkan jika tidak ada)</small></legend>
+        <div class="row2">
+          <label class="f">Jabatan <input type="text" id="f-s3j"></label>
+          <label class="f">Nama <input type="text" id="f-s3n"></label>
+        </div>
+        <div class="logo-row">
+          <div class="logo-prev sig" id="ttdPrev3">Tanpa TTD</div>
+          <label class="btn sm" for="ttdInput3">Unggah tanda tangan…</label>
+          <input type="file" id="ttdInput3" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="btn sm" type="button" id="ttdDel3" hidden>Hapus</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="pane" id="pane-peserta" role="tabpanel" aria-labelledby="tab-peserta" hidden>
+      <h2>Daftar peserta</h2>
+      <p class="hint">Satu peserta per baris: <code>Nama, Nomor WA, Peran</code>. Nomor boleh ditulis 08…, +62… atau 62…. Peran boleh dikosongkan (otomatis "Peserta").</p>
+      <textarea class="mono" id="raw" spellcheck="false" aria-label="Daftar peserta"></textarea>
+      <div class="logo-row">
+        <label class="btn sm" for="csvInput">Impor CSV…</label>
+        <input type="file" id="csvInput" accept=".csv,.txt,text/csv,text/plain" hidden>
+        <button class="btn sm" type="button" id="clearRaw">Kosongkan</button>
+      </div>
+      <div class="summary" id="rawSummary"></div>
+      <p class="hint">Dari Excel/Google Sheets: susun kolom Nama, Nomor WA, Peran, lalu salin dan tempel ke sini, atau simpan sebagai CSV.</p>
+    </div>
+
+    <div class="pane" id="pane-pesan" role="tabpanel" aria-labelledby="tab-pesan" hidden>
+      <label class="f">Template pesan WhatsApp <textarea id="wa" rows="7"></textarea></label>
+      <div class="chips" id="waChips">
+        <button class="chip-btn" type="button" data-ins="{nama}">{nama}</button>
+        <button class="chip-btn" type="button" data-ins="{peran}">{peran}</button>
+        <button class="chip-btn" type="button" data-ins="{acara}">{acara}</button>
+        <button class="chip-btn" type="button" data-ins="{nomor}">{nomor}</button>
+      </div>
+      <label class="check"><input type="checkbox" id="autoDl"> <span>Sekalian unduh file sertifikat (PNG) saat menekan <b>Kirim WA</b>, supaya langsung bisa dilampirkan.</span></label>
+      <p class="hint">Contoh pesan untuk peserta terpilih:</p>
+      <div class="notice" id="waPreview" style="margin:0;white-space:pre-wrap"></div>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="card">
+      <div class="card-h">
+        <h2>Pratinjau <span class="hint" style="display:inline;font-weight:500">· A4 lanskap 297 × 210 mm, unduhan 300 dpi</span></h2>
+        <div class="pager">
+          <button class="btn sm" type="button" id="prev" aria-label="Peserta sebelumnya">&#8249;</button>
+          <span id="pagerText">–</span>
+          <button class="btn sm" type="button" id="next" aria-label="Peserta berikutnya">&#8250;</button>
+        </div>
+      </div>
+      <div class="canvas-wrap"><canvas id="preview" width="1754" height="1240" aria-label="Pratinjau sertifikat"></canvas></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="dlPng">Unduh PNG</button>
+        <button class="btn" type="button" id="dlPdf">Unduh PDF</button>
+        <a class="btn wa" id="waOne" href="https://wa.me/" target="_blank" rel="noopener">Kirim WA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2 id="listTitle">Peserta</h2>
+        <div class="bulk">
+          <button class="btn" type="button" id="dlZip">Unduh semua (.zip PNG)</button>
+          <button class="btn" type="button" id="dlAllPdf">Unduh semua (1 PDF)</button>
+          <a class="btn wa" id="waNext" href="https://wa.me/" target="_blank" rel="noopener">Kirim ke berikutnya</a>
+        </div>
+      </div>
+      <div class="notice">WhatsApp tidak mengizinkan situs web melampirkan file secara otomatis. Tombol <b>Kirim WA</b> membuka chat ke nomor peserta dengan pesan yang sudah terisi; lampirkan file sertifikat yang sudah diunduh, lalu tekan kirim. <b>Kirim ke berikutnya</b> melompat ke peserta yang belum ditandai terkirim.</div>
+      <div class="progress" id="progress" hidden><i id="progressBar"></i></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Nama</th><th>Peran</th><th>Nomor WA</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="emptyRows" hidden>Belum ada peserta. Isi daftar di langkah 3.</div>
+      </div>
+      <div class="actions">
+        <button class="btn sm" type="button" id="resetSent">Reset status terkirim</button>
+        <span class="hint" id="dlStatus" style="align-self:center"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(() => {
+const W = 1754, H = 1240;
+const KEY = 'studio-sertifikat-v1';
+const $ = id => document.getElementById(id);
+
+/* ---------- state ---------- */
+const DEFAULTS = {
+  style: 'porselen1',
+  f: {
+    acara: 'Pelatihan Kepemimpinan Pemuda 2026',
+    judul: 'Sertifikat',
+    sub: 'Penghargaan',
+    nomor: '{no}/SRT/PKP/XII/2026',
+    mulai: 1,
+    pengantar: 'Diberikan kepada',
+    deskripsi: 'Atas partisipasinya sebagai {peran} dalam kegiatan {acara} yang diselenggarakan pada 6 Desember 2026.',
+    tempat: 'Jakarta, 6 Desember 2026',
+    s1j: 'Ketua Panitia', s1n: 'Ahmad Fauzi',
+    s2j: 'Kepala Desa', s2n: 'Hj. Siti Rahmawati, S.Pd.',
+    s3j: 'Ketua Pelaksana', s3n: 'Rizky Pratama'
+  },
+  logos: [],
+  ttd: [null, null, null],
+  raw: 'Contoh Peserta Satu, 081234567890, Peserta\nContoh Peserta Dua, +62 857-1111-2222, Juara 1\nContoh Peserta Tiga, 0813 3333 4444, Narasumber\nContoh Tanpa Nomor, , Panitia',
+  wa: 'Assalamu\'alaikum {nama},\n\nTerima kasih telah mengikuti {acara} sebagai {peran}. Berikut kami lampirkan sertifikat Anda (No. {nomor}).\n\nSalam hangat,\nPanitia',
+  autoDl: true,
+  sent: {}
+};
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
+if (!state || typeof state !== 'object') state = JSON.parse(JSON.stringify(DEFAULTS));
+state.f = Object.assign({}, DEFAULTS.f, state.f || {});
+for (const k of ['style','raw','wa','autoDl','sent']) if (state[k] === undefined) state[k] = DEFAULTS[k];
+if (!Array.isArray(state.logos)) state.logos = state.logo ? [state.logo] : [];
+delete state.logo;
+if (!Array.isArray(state.ttd)) state.ttd = [null, null, null];
+let saveT;
+function persist(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { if (!persist.warned){ persist.warned = true; toast('Gambar terlalu besar untuk disimpan di browser. Tetap bisa dipakai sampai halaman ditutup.'); } } }, 300); }
+
+let sel = 0;
+let people = [];
+let logoImgs = [], ttdImgs = [];
+
+/* ---------- parsing ---------- */
+function normPhone(s){
+  let d = String(s || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+function parseRaw(text){
+  const out = [];
+  text.split(/\r?\n/).forEach((line, idx) => {
+    if (!line.trim()) return;
+    const parts = line.split(/\t|;|,/).map(x => x.trim().replace(/^"|"$/g, ''));
+    if (idx === 0 && /^nama$/i.test(parts[0])) return;
+    const nama = parts[0];
+    if (!nama) return;
+    const rawPhone = parts[1] || '';
+    const phone = normPhone(rawPhone);
+    const valid = !phone ? 'empty' : (phone.length >= 10 && phone.length <= 15 ? 'ok' : 'bad');
+    out.push({ nama, rawPhone, phone, valid, peran: parts[2] || 'Peserta' });
+  });
+  return out;
+}
+function nomorOf(i){
+  const n = (parseInt(state.f.mulai, 10) || 1) + i;
+  return (state.f.nomor || '').replace(/\{no\}/g, String(n).padStart(3, '0'));
+}
+function fill(tpl, p, i){
+  return String(tpl || '')
+    .replace(/\{nama\}/g, p.nama).replace(/\{peran\}/g, p.peran)
+    .replace(/\{acara\}/g, state.f.acara).replace(/\{nomor\}/g, nomorOf(i));
+}
+function sentKey(p){ return p.nama + '|' + p.phone; }
+
+/* ---------- canvas helpers ---------- */
+function setLs(ctx, v){ if ('letterSpacing' in ctx) ctx.letterSpacing = v + 'px'; }
+function txt(ctx, s, x, y, fontFn, size, color, maxW, ls = 0, align = 'center'){
+  if (!s) return size;
+  ctx.fillStyle = color; ctx.textAlign = align; setLs(ctx, ls);
+  let z = size; ctx.font = fontFn(z);
+  while (maxW && ctx.measureText(s).width > maxW && z > 10){ z -= 2; ctx.font = fontFn(z); }
+  ctx.fillText(s, x + (align === 'center' && 'letterSpacing' in ctx ? ls / 2 : 0), y);
+  setLs(ctx, 0);
+  return z;
+}
+function wrap(ctx, s, maxW){
+  const words = String(s).split(/\s+/).filter(Boolean); const lines = []; let cur = '';
+  for (const w of words){ const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function goldGrad(ctx, x0, y0, x1, y1){ const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#9C7A2E'); g.addColorStop(.35, '#E6CB7E'); g.addColorStop(.6, '#B08A3A'); g.addColorStop(1, '#D9BC6C'); return g; }
+function seal(ctx, x, y, r, c1, c2, c3){
+  ctx.save(); ctx.translate(x, y);
+  // ribbons
+  ctx.fillStyle = c3;
+  for (const s of [-1, 1]){ ctx.beginPath(); ctx.moveTo(s * r * .25, r * .5); ctx.lineTo(s * r * .65, r * 1.55); ctx.lineTo(s * r * .42, r * 1.38); ctx.lineTo(s * r * .3, r * 1.62); ctx.lineTo(s * r * -.05, r * .6); ctx.closePath(); ctx.fill(); }
+  ctx.beginPath();
+  const n = 28;
+  for (let k = 0; k < n * 2; k++){ const a = k * Math.PI / n; const rr = k % 2 ? r * .9 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fillStyle = c1; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, r * .74, 0, Math.PI * 2); ctx.fillStyle = c2; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = c1; ctx.beginPath(); ctx.arc(0, 0, r * .62, 0, Math.PI * 2); ctx.stroke();
+  // star
+  ctx.beginPath(); for (let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5; const rr = k % 2 ? r * .2 : r * .44; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = c1; ctx.fill();
+  ctx.restore();
+}
+function star8(ctx, x, y, r){
+  ctx.beginPath();
+  for (let k = 0; k < 16; k++){ const a = k * Math.PI / 8; const rr = k % 2 ? r * .62 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath();
+}
+
+/* ---------- backgrounds ---------- */
+function bgKlasik(ctx){
+  ctx.fillStyle = '#FBF7EC'; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(W/2, H/2, 300, W/2, H/2, 1150); v.addColorStop(0, 'rgba(255,255,255,0)'); v.addColorStop(1, 'rgba(176,138,62,0.16)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const g = goldGrad(ctx, 0, 0, W, H);
+  ctx.strokeStyle = g; ctx.lineWidth = 14; ctx.strokeRect(46, 46, W - 92, H - 92);
+  ctx.lineWidth = 3; ctx.strokeRect(74, 74, W - 148, H - 148);
+  ctx.lineWidth = 1.5; ctx.strokeRect(84, 84, W - 168, H - 168);
+  for (const [x, y, sx, sy] of [[84, 84, 1, 1], [W - 84, 84, -1, 1], [84, H - 84, 1, -1], [W - 84, H - 84, -1, -1]]){
+    ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy); ctx.strokeStyle = g; ctx.fillStyle = g;
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI / 2); ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI / 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(34, 18); ctx.lineTo(48, 34); ctx.lineTo(34, 50); ctx.lineTo(20, 34); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(34, 34, 5, 0, Math.PI * 2); ctx.fillStyle = '#FBF7EC'; ctx.fill();
+    ctx.restore();
+  }
+  // top flourish
+  ctx.strokeStyle = g; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W/2 - 260, H * .318); ctx.lineTo(W/2 - 30, H * .318); ctx.moveTo(W/2 + 30, H * .318); ctx.lineTo(W/2 + 260, H * .318); ctx.stroke();
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(W/2, H * .318 - 9); ctx.lineTo(W/2 + 9, H * .318); ctx.lineTo(W/2, H * .318 + 9); ctx.lineTo(W/2 - 9, H * .318); ctx.closePath(); ctx.fill();
+}
+function bgModern(ctx){
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#12305F';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * .27, 0); ctx.lineTo(W * .19, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1E4C8F';
+  ctx.beginPath(); ctx.moveTo(0, H * .55); ctx.lineTo(W * .225, H * .55); ctx.lineTo(W * .19, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#F2B33D';
+  ctx.beginPath(); ctx.moveTo(W * .285, 0); ctx.lineTo(W * .305, 0); ctx.lineTo(W * .225, H); ctx.lineTo(W * .205, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  for (let y = 90; y < H * .45; y += 34) for (let x = 70; x < W * .2; x += 34){ ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(18,48,95,0.08)'; ctx.lineWidth = 2;
+  for (const r of [140, 220, 300]){ ctx.beginPath(); ctx.arc(W + 20, -20, r, 0, Math.PI * 2); ctx.stroke(); }
+  for (const r of [120, 190]){ ctx.beginPath(); ctx.arc(W - 40, H + 40, r, 0, Math.PI * 2); ctx.stroke(); }
+}
+function bgIslami(ctx){
+  ctx.fillStyle = '#0F3D2E'; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(W/2, H * .45, 100, W/2, H/2, 1000); v.addColorStop(0, 'rgba(40,110,82,0.55)'); v.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const o = 36, i = 112;
+  ctx.fillStyle = '#0A2C21';
+  ctx.fillRect(o, o, W - 2 * o, i - o); ctx.fillRect(o, H - i, W - 2 * o, i - o); ctx.fillRect(o, o, i - o, H - 2 * o); ctx.fillRect(W - i, o, i - o, H - 2 * o);
+  const g = goldGrad(ctx, 0, 0, W, H);
+  ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.strokeRect(o, o, W - 2 * o, H - 2 * o); ctx.strokeRect(i, i, W - 2 * i, H - 2 * i);
+  ctx.lineWidth = 1.2; ctx.strokeRect(i + 12, i + 12, W - 2 * i - 24, H - 2 * i - 24);
+  const mid = (o + i) / 2, step = 76;
+  ctx.lineWidth = 1.6;
+  const nx = Math.floor((W - 2 * i) / step), offx = (W - nx * step) / 2;
+  for (let k = 0; k <= nx; k++){ const x = offx + k * step; for (const y of [mid, H - mid]){ star8(ctx, x, y, 22); ctx.stroke(); } }
+  const ny = Math.floor((H - 2 * i) / step), offy = (H - ny * step) / 2;
+  for (let k = 1; k < ny; k++){ const y = offy + k * step; for (const x of [mid, W - mid]){ star8(ctx, x, y, 22); ctx.stroke(); } }
+  ctx.fillStyle = g;
+  for (const [x, y] of [[mid, mid], [W - mid, mid], [mid, H - mid], [W - mid, H - mid]]){ star8(ctx, x, y, 30); ctx.fill(); }
+  // faint big star behind
+  ctx.strokeStyle = 'rgba(212,178,106,0.10)'; ctx.lineWidth = 3;
+  star8(ctx, W/2, H * .52, 420); ctx.stroke(); star8(ctx, W/2, H * .52, 300); ctx.stroke();
+}
+function bgAkademik(ctx){
+  ctx.fillStyle = '#FFFDF6'; ctx.fillRect(0, 0, W, H);
+  const navy = '#1B2A4A';
+  ctx.strokeStyle = navy; ctx.lineWidth = 6; ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.lineWidth = 2; ctx.strokeRect(100, 100, W - 200, H - 200);
+  // guilloche waves between 48 and 100
+  ctx.save(); ctx.beginPath(); ctx.rect(51, 51, W - 102, H - 102); ctx.rect(W - 98, 98, -(W - 196), H - 196); ctx.clip('evenodd');
+  const band = (len, fn) => { for (let ph = 0; ph < 4; ph++){ ctx.beginPath(); for (let t = 0; t <= len; t += 4){ const [x, y] = fn(t, Math.sin(t / 22 + ph * Math.PI / 2) * 16); t ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } };
+  ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(27,42,74,0.55)';
+  band(W, (t, a) => [t, 74 + a]); band(W, (t, a) => [t, H - 74 + a]);
+  band(H, (t, a) => [74 + a, t]); band(H, (t, a) => [W - 74 + a, t]);
+  ctx.restore();
+  ctx.fillStyle = navy;
+  for (const [x, y] of [[74, 74], [W - 74, 74], [74, H - 74], [W - 74, H - 74]]){ ctx.fillRect(x - 22, y - 22, 44, 44); ctx.fillStyle = '#B8902F'; ctx.fillRect(x - 10, y - 10, 20, 20); ctx.fillStyle = navy; }
+}
+function bgMinimal(ctx){
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#111111'; ctx.lineWidth = 2; ctx.strokeRect(64, 64, W - 128, H - 128);
+  ctx.lineWidth = 6;
+  for (const [x, y, sx, sy] of [[64, 64, 1, 1], [W - 64, 64, -1, 1], [64, H - 64, 1, -1], [W - 64, H - 64, -1, -1]]){ ctx.beginPath(); ctx.moveTo(x, y + sy * 70); ctx.lineTo(x, y); ctx.lineTo(x + sx * 70, y); ctx.stroke(); }
+  ctx.fillStyle = '#E03A2F'; ctx.fillRect(W/2 - 40, H * .155, 80, 8);
+}
+function bgCeria(ctx){
+  ctx.fillStyle = '#FFF6E5'; ctx.fillRect(0, 0, W, H);
+  const cols = ['#FF8A5B', '#4CC3D9', '#FFC93C', '#7BC67B', '#B58CF5'];
+  const r = rng(7);
+  for (let k = 0; k < 140; k++){
+    const x = r() * W, y = r() * H;
+    if (x > 230 && x < W - 230 && y > 190 && y < H - 190) continue;
+    ctx.fillStyle = cols[k % cols.length]; ctx.globalAlpha = .85;
+    const s = 8 + r() * 20, t = r();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(r() * Math.PI);
+    if (t < .4){ ctx.beginPath(); ctx.arc(0, 0, s * .6, 0, Math.PI * 2); ctx.fill(); }
+    else if (t < .7){ ctx.fillRect(-s * .7, -s * .25, s * 1.4, s * .5); }
+    else { ctx.beginPath(); ctx.moveTo(0, -s * .7); ctx.lineTo(s * .6, s * .5); ctx.lineTo(-s * .6, s * .5); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 10; ctx.strokeStyle = '#FF8A5B';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(150, 120, W - 300, H - 240, 48) : ctx.rect(150, 120, W - 300, H - 240); ctx.stroke();
+  ctx.setLineDash([2, 22]); ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = '#4CC3D9';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(176, 146, W - 352, H - 292, 32) : ctx.rect(176, 146, W - 352, H - 292); ctx.stroke();
+  ctx.setLineDash([]); ctx.lineCap = 'butt';
+}
+
+/* ---------- porselen biru-putih ---------- */
+const NAVY = '#1D3F8C', NAVY_D = '#142F6B', PALE = '#D3DEEF', PAPER = '#F8FAFD';
+const PORC_C = { title: '#1D3F8C', sub: '#3D5FA8', muted: '#5A6A8A', name: '#142F6B', body: '#2A3550', line: '#1D3F8C' };
+let paleTile = null;
+function paleTileCanvas(){
+  if (paleTile) return paleTile;
+  const t = document.createElement('canvas'); t.width = 200; t.height = 200; const c = t.getContext('2d');
+  c.fillStyle = PAPER; c.fillRect(0, 0, 200, 200);
+  c.strokeStyle = PALE; c.fillStyle = PALE; c.lineWidth = 2; c.lineCap = 'round';
+  const flower = (x, y, r) => { for (let k = 0; k < 6; k++){ const a = k * Math.PI / 3; c.beginPath(); c.ellipse(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55, r * .42, r * .24, a, 0, Math.PI * 2); c.stroke(); } c.beginPath(); c.arc(x, y, r * .18, 0, Math.PI * 2); c.fill(); };
+  const scroll = (x, y, r, a0, dir) => { c.beginPath(); for (let s = 0; s <= 3.2 * Math.PI; s += .12){ const rr = r * (1 - s / (3.6 * Math.PI)); const px = x + Math.cos(a0 + dir * s) * rr, py = y + Math.sin(a0 + dir * s) * rr; s ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); };
+  const leaf = (x, y, a) => { c.beginPath(); c.ellipse(x, y, 9, 4, a, 0, Math.PI * 2); c.fill(); };
+  for (const [ox, oy] of [[0, 0], [200, 0], [0, 200], [200, 200]]) flower(ox, oy, 26);
+  flower(100, 100, 26);
+  scroll(50, 150, 22, 0, 1); scroll(150, 50, 22, Math.PI, -1);
+  for (const [x, y, a] of [[60, 40, .6], [40, 62, -.9], [140, 160, .6], [160, 138, -.9], [100, 40, 0], [100, 160, 0]]) leaf(x, y, a);
+  return paleTile = t;
+}
+function paleBg(ctx){ ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.createPattern(paleTileCanvas(), 'repeat'); ctx.fillRect(0, 0, W, H); }
+function peony(ctx, x, y, s, fill = NAVY_D, center = '#FFFFFF'){
+  ctx.lineWidth = Math.max(1.6, s * .07);
+  for (const [rr, n, off] of [[s, 8, 0], [s * .62, 6, .4]]){
+    for (let k = 0; k < n; k++){ const a = off + k * 2 * Math.PI / n; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * rr * .55, y + Math.sin(a) * rr * .55, rr * .5, rr * .3, a, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); ctx.stroke(); }
+  }
+  ctx.beginPath(); ctx.arc(x, y, s * .2, 0, Math.PI * 2); ctx.fillStyle = center; ctx.fill();
+}
+function floral(ctx, pathFn, seed, x0, y0, x1, y1){
+  ctx.save(); pathFn(); ctx.clip();
+  ctx.fillStyle = NAVY; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  const r = rng(seed), area = (x1 - x0) * (y1 - y0);
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineCap = 'round'; ctx.lineWidth = 2.5;
+  const nv = Math.min(30, Math.max(4, area / 30000));
+  for (let k = 0; k < nv; k++){ const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + (r() - .5) * 220, y + (r() - .5) * 220, x + (r() - .5) * 220, y + (r() - .5) * 220, x + (r() - .5) * 260, y + (r() - .5) * 260); ctx.stroke(); }
+  ctx.fillStyle = '#8FA9DA';
+  for (let k = 0; k < nv * 2; k++){ const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); ctx.beginPath(); ctx.ellipse(x, y, 14, 6, r() * Math.PI, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = '#FFFFFF';
+  const nf = Math.min(40, Math.max(3, area / 26000));
+  for (let k = 0; k < nf; k++) peony(ctx, x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), 22 + r() * 30);
+  ctx.restore();
+}
+function navyFrame(ctx, inset){ ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.strokeRect(inset, inset, W - 2 * inset, H - 2 * inset); ctx.lineWidth = 1; ctx.strokeRect(inset + 10, inset + 10, W - 2 * inset - 20, H - 2 * inset - 20); }
+function bgPorselen1(ctx){
+  paleBg(ctx); navyFrame(ctx, 34);
+  floral(ctx, () => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * .2, 0); ctx.bezierCurveTo(W * .15, H * .06, W * .09, H * .1, W * .06, H * .2); ctx.bezierCurveTo(W * .04, H * .26, W * .02, H * .3, 0, H * .32); ctx.closePath(); }, 3, 0, 0, W * .2, H * .32);
+  floral(ctx, () => { ctx.beginPath(); ctx.moveTo(W * .72, H); ctx.bezierCurveTo(W * .8, H * .95, W * .85, H * .86, W * .92, H * .83); ctx.bezierCurveTo(W * .96, H * .81, W * .99, H * .76, W, H * .7); ctx.lineTo(W, H); ctx.closePath(); }, 11, W * .7, H * .68, W, H);
+  ctx.fillStyle = NAVY; ctx.fillRect(W * .8, 0, W * .045, H * .17);
+  ctx.fillStyle = NAVY_D; ctx.fillRect(W * .8, H * .17 - 10, W * .045, 10);
+}
+function bgPorselen2(ctx){
+  paleBg(ctx); navyFrame(ctx, 34);
+  const mx = W * .1, my = H * .25, mr = W * .06;
+  ctx.fillStyle = NAVY; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+  const oy = my - mr * 1.55, orr = mr * .55;
+  ctx.fillStyle = PAPER; ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, oy, orr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = NAVY; peony(ctx, mx, oy, orr * .72, PAPER, NAVY);
+  const ax = W * .74, bx = W * .98, tipY = H * .22, tx = (ax + bx) / 2;
+  ctx.fillStyle = NAVY; ctx.beginPath(); ctx.moveTo(ax, 0); ctx.lineTo(bx, 0); ctx.lineTo(tx, tipY); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(ax + 36, 0); ctx.lineTo(bx - 36, 0); ctx.lineTo(tx, tipY - 42); ctx.closePath(); ctx.fillStyle = PAPER; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 9;
+  for (const [x2, y2] of [[tx - 48, tipY * .3], [tx + 48, tipY * .3], [tx, tipY * .3 + 48]]){ for (let s = 14; s < 130; s += 24){ ctx.beginPath(); ctx.moveTo(x2, y2 - s); ctx.lineTo(x2 + s, y2); ctx.lineTo(x2, y2 + s); ctx.lineTo(x2 - s, y2); ctx.closePath(); ctx.stroke(); } }
+  ctx.restore();
+}
+function bgPorselen3(ctx){
+  paleBg(ctx); navyFrame(ctx, 34);
+  const r = W * .2, arc = () => { ctx.beginPath(); ctx.arc(0, H / 2, r, -Math.PI / 2, Math.PI / 2); ctx.closePath(); };
+  floral(ctx, arc, 21, 0, H / 2 - r, r, H / 2 + r);
+  ctx.save(); arc(); ctx.clip(); ctx.fillStyle = NAVY_D; ctx.fillRect(0, H / 2 - 60, r, 120); ctx.fillStyle = PAPER; ctx.fillRect(0, H / 2 - 66, r, 4); ctx.fillRect(0, H / 2 + 62, r, 4); ctx.restore();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, H / 2, r + 16, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+}
+function bgPorselen4(ctx){
+  paleBg(ctx);
+  const x0 = W * .07, x1 = W * .14;
+  floral(ctx, () => { ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, H); }, 31, x0, 0, x1, H);
+  ctx.fillStyle = NAVY_D; ctx.fillRect(x0, 0, 16, H); ctx.fillRect(x1 - 16, 0, 16, H);
+  ctx.fillStyle = PAPER; ctx.fillRect(x0 + 16, 0, 4, H); ctx.fillRect(x1 - 20, 0, 4, H);
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 2; ctx.strokeRect(x1 + 40, 40, W - x1 - 80, H - 80);
+}
+
+/* ---------- styles ---------- */
+const jak = w => s => `${w} ${s}px "Plus Jakarta Sans", sans-serif`;
+const STYLES = {
+  porselen1: { label: 'Porselen Gelombang', cx: .47, mw: .66, bg: bgPorselen1, c: PORC_C,
+    f: { title: s => `700 ${s}px Cinzel, serif`, sub: s => `600 ${s}px Cinzel, serif`, body: jak(400), bodyB: jak(700), name: s => `${s}px "Great Vibes", cursive` },
+    titleSize: 104, titleLs: 18, subLs: 16, nameSize: 136 },
+  porselen2: { label: 'Porselen Simpul', cx: .5, mw: .68, bg: bgPorselen2, c: PORC_C,
+    f: { title: s => `700 ${s}px "Playfair Display", serif`, sub: s => `600 ${s}px "Plus Jakarta Sans", sans-serif`, body: jak(400), bodyB: jak(700), name: s => `italic 500 ${s}px "Playfair Display", serif` },
+    titleSize: 108, titleLs: 10, subLs: 12, nameSize: 108 },
+  porselen3: { label: 'Porselen Medali', cx: .59, mw: .62, bg: bgPorselen3, c: PORC_C,
+    f: { title: s => `800 ${s}px Montserrat, sans-serif`, sub: s => `600 ${s}px Montserrat, sans-serif`, body: s => `400 ${s}px Montserrat, sans-serif`, bodyB: s => `600 ${s}px Montserrat, sans-serif`, name: s => `${s}px "Great Vibes", cursive` },
+    titleSize: 104, titleLs: 14, subLs: 14, nameSize: 132 },
+  porselen4: { label: 'Porselen Pita', cx: .57, mw: .66, bg: bgPorselen4, c: PORC_C,
+    f: { title: s => `700 ${s}px Cinzel, serif`, sub: s => `600 ${s}px Cinzel, serif`, body: jak(400), bodyB: jak(700), name: s => `700 ${s}px "Playfair Display", serif` },
+    titleSize: 104, titleLs: 18, subLs: 16, nameSize: 100 },
+  klasik: { label: 'Klasik Emas', cx: .5, mw: .7, bg: bgKlasik,
+    c: { title: '#8A6A22', sub: '#5B4A2A', muted: '#7A6A4F', name: '#2B2112', body: '#3F3626', line: '#B8943F' },
+    f: { title: s => `700 ${s}px Cinzel, serif`, sub: s => `600 ${s}px Cinzel, serif`, body: jak(400), bodyB: jak(700), name: s => `${s}px "Great Vibes", cursive` },
+    titleSize: 108, titleLs: 18, subLs: 16, nameSize: 140, seal: ['#B8902F', '#F3E2B0', '#8E2A2A'] },
+  modern: { label: 'Modern Biru', cx: .63, mw: .6, bg: bgModern,
+    c: { title: '#12305F', sub: '#C98A12', muted: '#5A6782', name: '#12305F', body: '#33405A', line: '#F2B33D' },
+    f: { title: s => `800 ${s}px Montserrat, sans-serif`, sub: s => `600 ${s}px Montserrat, sans-serif`, body: s => `400 ${s}px Montserrat, sans-serif`, bodyB: s => `600 ${s}px Montserrat, sans-serif`, name: s => `800 ${s}px Montserrat, sans-serif` },
+    titleSize: 112, titleLs: 14, subLs: 14, nameSize: 92, upperName: true },
+  islami: { label: 'Geometri Islami', cx: .5, mw: .68, bg: bgIslami, darkBg: true,
+    c: { title: '#E2C27A', sub: '#E2C27A', muted: '#B9CDBF', name: '#FFFFFF', body: '#E4EDE7', line: '#D4B26A' },
+    f: { title: s => `700 ${s}px Cinzel, serif`, sub: s => `600 ${s}px Cinzel, serif`, body: jak(400), bodyB: jak(700), name: s => `700 ${s}px "Playfair Display", serif` },
+    titleSize: 104, titleLs: 18, subLs: 16, nameSize: 100 },
+  akademik: { label: 'Akademik', cx: .5, mw: .7, bg: bgAkademik,
+    c: { title: '#1B2A4A', sub: '#9C7A2A', muted: '#5B6478', name: '#1B2A4A', body: '#2E3547', line: '#1B2A4A' },
+    f: { title: s => `700 ${s}px "Playfair Display", serif`, sub: s => `600 ${s}px "Plus Jakarta Sans", sans-serif`, body: jak(400), bodyB: jak(700), name: s => `italic 500 ${s}px "Playfair Display", serif` },
+    titleSize: 112, titleLs: 10, subLs: 12, nameSize: 108, seal: ['#B8902F', '#1B2A4A', '#8E2A2A'] },
+  minimal: { label: 'Minimal', cx: .5, mw: .7, bg: bgMinimal,
+    c: { title: '#111111', sub: '#E03A2F', muted: '#6B6B6B', name: '#111111', body: '#2A2A2A', line: '#111111' },
+    f: { title: s => `700 ${s}px "Plus Jakarta Sans", sans-serif`, sub: s => `500 ${s}px "Plus Jakarta Sans", sans-serif`, body: jak(400), bodyB: jak(700), name: s => `700 ${s}px "Plus Jakarta Sans", sans-serif` },
+    titleSize: 100, titleLs: 30, subLs: 12, nameSize: 104 },
+  ceria: { label: 'Ceria', cx: .5, mw: .62, bg: bgCeria,
+    c: { title: '#FF6B3D', sub: '#2B9DB3', muted: '#7A6A58', name: '#3A2E5C', body: '#4A3F36', line: '#FFC93C' },
+    f: { title: s => `700 ${s}px Fredoka, sans-serif`, sub: s => `500 ${s}px Fredoka, sans-serif`, body: s => `500 ${s}px Fredoka, sans-serif`, bodyB: s => `700 ${s}px Fredoka, sans-serif`, name: s => `700 ${s}px Fredoka, sans-serif` },
+    titleSize: 116, titleLs: 8, subLs: 10, nameSize: 108 }
+};
+
+function drawCert(ctx, key, p, i){
+  const S = STYLES[key] || STYLES.klasik, F = state.f, C = S.c;
+  const cx = S.cx * W, mw = S.mw * W;
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  S.bg(ctx);
+  const lgs = logoImgs.filter(im => im && im.width);
+  if (lgs.length){
+    const maxH = H * .1, maxW1 = W * .16, gap = 36;
+    const sizes = lgs.map(im => { let h = maxH, w = im.width * h / im.height; if (w > maxW1){ w = maxW1; h = im.height * w / im.width; } return [w, h]; });
+    const total = sizes.reduce((a, s) => a + s[0], 0) + gap * (lgs.length - 1);
+    const k = total > mw ? mw / total : 1;
+    let x = cx - total * k / 2;
+    lgs.forEach((im, j) => { const [w, h] = sizes[j]; ctx.drawImage(im, x, H * .065 + (maxH - h * k) / 2, w * k, h * k); x += (w + gap) * k; });
+  }
+  txt(ctx, (F.judul || '').toUpperCase(), cx, H * .245, S.f.title, S.titleSize, C.title, mw, S.titleLs);
+  txt(ctx, (F.sub || '').toUpperCase(), cx, H * .295, S.f.sub, 34, C.sub, mw, S.subLs);
+  const no = nomorOf(i);
+  if (F.nomor) txt(ctx, 'No. ' + no, cx, H * .352, S.f.body, 23, C.muted, mw, 1);
+  txt(ctx, F.pengantar, cx, H * .43, S.f.body, 30, C.muted, mw, 1);
+  const nm = S.upperName ? p.nama.toUpperCase() : p.nama;
+  txt(ctx, nm, cx, H * .525, S.f.name, S.nameSize, C.name, mw * .92, S.upperName ? 3 : 0);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(cx - mw * .33, H * .555); ctx.lineTo(cx + mw * .33, H * .555); ctx.stroke();
+  // description
+  const desc = fill(F.deskripsi, p, i);
+  let ds = 29, lines;
+  do { ctx.font = S.f.body(ds); lines = wrap(ctx, desc, mw * .88); if (lines.length <= 3) break; ds -= 1; } while (ds > 16);
+  lines = lines.slice(0, 3);
+  const lh = ds * 1.5;
+  ctx.fillStyle = C.body; ctx.textAlign = 'center';
+  lines.forEach((l, k) => ctx.fillText(l, cx, H * .6 + k * lh));
+  txt(ctx, F.tempat, cx, H * .6 + lines.length * lh + 18, S.f.body, 25, C.muted, mw);
+  // signers
+  const sg = [[F.s1j, F.s1n, ttdImgs[0]], [F.s2j, F.s2n, ttdImgs[1]], [F.s3j, F.s3n, ttdImgs[2]]].filter(([j, n]) => (j && j.trim()) || (n && n.trim()));
+  const sp = sg.length === 3 ? .36 : .32;
+  const xs = sg.length === 3 ? [cx - mw * sp, cx, cx + mw * sp] : sg.length === 2 ? [cx - mw * sp, cx + mw * sp] : [cx];
+  const colW = sg.length === 3 ? mw * .3 : mw * .36;
+  if (S.seal && sg.length === 2) seal(ctx, cx, H * .82, 62, ...S.seal);
+  sg.forEach(([j, n, im], k) => {
+    const x = xs[k];
+    txt(ctx, j, x, H * .76, S.f.body, 25, C.muted, colW);
+    if (im && im.width){
+      const bh = H * .095, bw = Math.min(colW, W * .2); let h = bh, w = im.width * h / im.height; if (w > bw){ w = bw; h = im.height * w / im.width; }
+      if (S.darkBg) ctx.filter = 'invert(1)';
+      ctx.drawImage(im, x - w / 2, H * .862 - h, w, h); ctx.filter = 'none';
+    }
+    if (n){
+      const z = txt(ctx, n, x, H * .885, S.f.bodyB, 27, C.name, colW);
+      ctx.font = S.f.bodyB(z); const w = ctx.measureText(n).width;
+      ctx.strokeStyle = C.name; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - w / 2, H * .885 + 8); ctx.lineTo(x + w / 2, H * .885 + 8); ctx.stroke();
+    }
+  });
+  ctx.restore();
+}
+
+/* ---------- rendering UI ---------- */
+const preview = $('preview'), pctx = preview.getContext('2d');
+const SAMPLE = { nama: 'Nama Peserta', peran: 'Peserta', phone: '', valid: 'empty' };
+function current(){ return people[sel] || SAMPLE; }
+function renderPreview(){ drawCert(pctx, state.style, current(), people[sel] ? sel : 0); }
+
+const thumbs = {};
+function buildStyles(){
+  const box = $('styles');
+  for (const [k, S] of Object.entries(STYLES)){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'style-btn'; b.dataset.k = k;
+    const c = document.createElement('canvas'); c.width = 351; c.height = 248;
+    const sp = document.createElement('span'); sp.textContent = S.label;
+    b.append(c, sp); box.append(b); thumbs[k] = c;
+    b.addEventListener('click', () => { state.style = k; persist(); syncStyleBtns(); renderPreview(); });
+  }
+  syncStyleBtns();
+}
+function syncStyleBtns(){ document.querySelectorAll('.style-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === state.style))); }
+function renderThumbs(){
+  for (const [k, c] of Object.entries(thumbs)){
+    const ctx = c.getContext('2d'); ctx.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); drawCert(ctx, k, current(), people[sel] ? sel : 0);
+  }
+}
+
+function statusPill(p){
+  const s = document.createElement('span'); s.className = 'pill';
+  if (p.valid === 'empty'){ s.classList.add('warn'); s.textContent = 'Tanpa nomor'; }
+  else if (p.valid === 'bad'){ s.classList.add('bad'); s.textContent = 'Nomor tidak valid'; }
+  else if (state.sent[sentKey(p)]){ s.classList.add('ok'); s.textContent = 'Terkirim'; }
+  else { s.classList.add('no'); s.textContent = 'Belum'; }
+  return s;
+}
+function waHref(p, i){
+  const msg = encodeURIComponent(fill(state.wa, p, i));
+  return p.valid === 'ok' ? `https://wa.me/${p.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+}
+function renderRows(){
+  const tb = $('rows'); tb.textContent = '';
+  $('emptyRows').hidden = people.length > 0;
+  $('listTitle').textContent = `Peserta (${people.length})`;
+  people.forEach((p, i) => {
+    const tr = document.createElement('tr'); if (i === sel) tr.className = 'sel';
+    const td = (t, cls) => { const d = document.createElement('td'); if (cls) d.className = cls; if (t !== undefined) d.textContent = t; tr.append(d); return d; };
+    td(String(i + 1), 'num'); td(p.nama); td(p.peran);
+    const ph = td(p.valid === 'ok' ? '+' + p.phone : (p.rawPhone || '—'), 'phone');
+    td().append(statusPill(p));
+    const act = td(undefined, 'act');
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'btn sm'; d.textContent = 'Unduh';
+    d.addEventListener('click', e => { e.stopPropagation(); savePng(i); });
+    const a = document.createElement('a'); a.className = 'btn sm wa'; a.textContent = 'Kirim WA'; a.target = '_blank'; a.rel = 'noopener'; a.href = waHref(p, i);
+    a.addEventListener('click', e => { e.stopPropagation(); onSend(i); });
+    act.append(d, a);
+    tr.addEventListener('click', () => { sel = i; refreshSel(); });
+    tb.append(tr);
+  });
+  updateSendLinks();
+}
+function refreshSel(){
+  document.querySelectorAll('#rows tr').forEach((tr, i) => tr.classList.toggle('sel', i === sel));
+  $('pagerText').textContent = people.length ? `${sel + 1} dari ${people.length}` : 'contoh';
+  renderPreview(); renderThumbsSoon(); updateSendLinks(); updateWaPreview();
+}
+function nextUnsent(){ return people.findIndex(p => p.valid === 'ok' && !state.sent[sentKey(p)]); }
+function updateSendLinks(){
+  const one = $('waOne'); const p = people[sel];
+  if (p){ one.href = waHref(p, sel); one.removeAttribute('aria-disabled'); one.textContent = p.valid === 'ok' ? 'Kirim WA' : 'Kirim WA (pilih kontak)'; }
+  else { one.setAttribute('aria-disabled', 'true'); }
+  const n = nextUnsent(), nx = $('waNext');
+  if (n >= 0){ nx.href = waHref(people[n], n); nx.textContent = `Kirim ke berikutnya: ${people[n].nama}`; nx.removeAttribute('aria-disabled'); }
+  else { nx.textContent = people.some(p => p.valid === 'ok') ? 'Semua sudah terkirim' : 'Kirim ke berikutnya'; nx.setAttribute('aria-disabled', 'true'); }
+  const noPeople = !people.length;
+  for (const id of ['dlZip', 'dlAllPdf']) $(id).disabled = noPeople || !dl;
+  for (const id of ['dlPng', 'dlPdf']) $(id).disabled = !dl;
+}
+function onSend(i){
+  const p = people[i]; if (!p) return;
+  if (p.valid === 'ok'){ state.sent[sentKey(p)] = Date.now(); persist(); }
+  if (state.autoDl) savePng(i);
+  sel = i;
+  setTimeout(() => { renderRows(); refreshSel(); }, 50);
+}
+function updateWaPreview(){ $('waPreview').textContent = fill(state.wa, current(), people[sel] ? sel : 0); }
+function updateRawSummary(){
+  const box = $('rawSummary'); box.textContent = '';
+  const ok = people.filter(p => p.valid === 'ok').length, em = people.filter(p => p.valid === 'empty').length, bad = people.filter(p => p.valid === 'bad').length;
+  const add = (cls, t) => { const s = document.createElement('span'); s.className = 'pill ' + cls; s.textContent = t; box.append(s); };
+  add('no', `${people.length} peserta`); if (ok) add('ok', `${ok} nomor siap`); if (em) add('warn', `${em} tanpa nomor`); if (bad) add('bad', `${bad} nomor tidak valid`);
+}
+
+let rT, tT;
+function renderThumbsSoon(){ clearTimeout(tT); tT = setTimeout(renderThumbs, 160); }
+function rerenderSoon(){ clearTimeout(rT); rT = setTimeout(() => { renderPreview(); renderThumbsSoon(); updateWaPreview(); renderRows(); }, 90); }
+function reparse(){
+  people = parseRaw(state.raw);
+  if (sel >= people.length) sel = Math.max(0, people.length - 1);
+  updateRawSummary();
+  $('pagerText').textContent = people.length ? `${sel + 1} dari ${people.length}` : 'contoh';
+}
+
+/* ---------- downloads ---------- */
+let dl = null;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3200); }
+function safeName(s){ return String(s).replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Sertifikat'; }
+// File unduhan: A4 lanskap 297 × 210 mm pada 300 dpi = 3508 × 2480 px
+const EXPORT_SCALE = 2;
+function certCanvas(i){ const c = document.createElement('canvas'); c.width = W * EXPORT_SCALE; c.height = H * EXPORT_SCALE; const ctx = c.getContext('2d'); ctx.scale(EXPORT_SCALE, EXPORT_SCALE); drawCert(ctx, state.style, people[i] || SAMPLE, i); return c; }
+const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+async function saveFile(filename, data){
+  if (dl && dl.native){
+    // Di luar Claude (mis. GitHub Pages): unduhan biasa lewat browser
+    const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
+    const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000); toast('Diunduh: ' + filename); return;
+  }
+  if (!dl){ toast('Unduhan tidak tersedia di tampilan ini.'); return; }
+  try { await dl.save({ filename, data }); toast('Tersimpan: ' + filename); }
+  catch (e){
+    const code = e && e.code;
+    if (code === 'declined') toast('Unduhan dibatalkan.');
+    else if (code === 'rate_limited') toast('Masih ada konfirmasi unduhan yang terbuka. Coba lagi sebentar.');
+    else if (code === 'host_unavailable') toast('Aplikasi ini tidak bisa menyimpan file. Buka di browser atau komputer.');
+    else toast('Gagal mengunduh: ' + ((e && e.message) || 'tidak diketahui'));
+  }
+}
+async function savePng(i){
+  const p = people[i] || SAMPLE;
+  const blob = await toBlob(certCanvas(i), 'image/png');
+  await saveFile(`Sertifikat - ${safeName(p.nama)}.png`, blob);
+}
+function pdfOf(indices, onProg){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  indices.forEach((i, k) => { if (k) doc.addPage(); doc.addImage(certCanvas(i).toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 297, 210); onProg && onProg(k + 1, indices.length); });
+  return doc.output('blob');
+}
+function prog(v){ const p = $('progress'); if (v == null){ p.hidden = true; return; } p.hidden = false; $('progressBar').style.width = Math.round(v * 100) + '%'; }
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function busy(btn, fn){ btn.disabled = true; try { await fn(); } finally { btn.disabled = false; prog(null); updateSendLinks(); } }
+
+$('dlPng').addEventListener('click', () => savePng(sel));
+$('dlPdf').addEventListener('click', () => busy($('dlPdf'), async () => {
+  if (!window.jspdf){ toast('Pustaka PDF belum termuat. Periksa koneksi lalu muat ulang.'); return; }
+  const p = people[sel] || SAMPLE; await saveFile(`Sertifikat - ${safeName(p.nama)}.pdf`, pdfOf([sel]));
+}));
+$('dlZip').addEventListener('click', () => busy($('dlZip'), async () => {
+  if (!window.JSZip){ toast('Pustaka ZIP belum termuat. Periksa koneksi lalu muat ulang.'); return; }
+  const zip = new JSZip(); const used = {};
+  for (let i = 0; i < people.length; i++){
+    let n = `${String(i + 1).padStart(3, '0')} - ${safeName(people[i].nama)}.png`;
+    if (used[n]) n = n.replace('.png', ` (${i + 1}).png`); used[n] = 1;
+    zip.file(n, await toBlob(certCanvas(i), 'image/png'));
+    prog((i + 1) / people.length * .8); await tick();
+  }
+  const blob = await zip.generateAsync({ type: 'blob' }, m => prog(.8 + m.percent / 500));
+  await saveFile(`Sertifikat - ${safeName(state.f.acara)}.zip`, blob);
+}));
+$('dlAllPdf').addEventListener('click', () => busy($('dlAllPdf'), async () => {
+  if (!window.jspdf){ toast('Pustaka PDF belum termuat. Periksa koneksi lalu muat ulang.'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  for (let i = 0; i < people.length; i++){ if (i) doc.addPage(); doc.addImage(certCanvas(i).toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 297, 210); prog((i + 1) / people.length); await tick(); }
+  await saveFile(`Sertifikat - ${safeName(state.f.acara)}.pdf`, doc.output('blob'));
+}));
+$('waOne').addEventListener('click', () => onSend(sel));
+$('waNext').addEventListener('click', () => { const n = nextUnsent(); if (n >= 0) onSend(n); });
+$('resetSent').addEventListener('click', () => { state.sent = {}; persist(); renderRows(); toast('Status terkirim direset.'); });
+$('prev').addEventListener('click', () => { if (!people.length) return; sel = (sel - 1 + people.length) % people.length; refreshSel(); });
+$('next').addEventListener('click', () => { if (!people.length) return; sel = (sel + 1) % people.length; refreshSel(); });
+document.addEventListener('keydown', e => {
+  if (/input|textarea/i.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft') $('prev').click(); else if (e.key === 'ArrowRight') $('next').click();
+});
+
+/* ---------- tabs & inputs ---------- */
+const tabs = [...document.querySelectorAll('.tab')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); $(x.getAttribute('aria-controls')).hidden = !on; });
+}));
+for (const k of Object.keys(DEFAULTS.f)){
+  const el = $('f-' + k); if (!el) continue; el.value = state.f[k];
+  el.addEventListener('input', () => { state.f[k] = el.value; persist(); rerenderSoon(); });
+}
+const rawEl = $('raw'); rawEl.value = state.raw;
+rawEl.addEventListener('input', () => { state.raw = rawEl.value; persist(); reparse(); rerenderSoon(); });
+$('clearRaw').addEventListener('click', () => { rawEl.value = ''; rawEl.dispatchEvent(new Event('input')); });
+$('csvInput').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { rawEl.value = String(r.result).replace(/^﻿/, ''); rawEl.dispatchEvent(new Event('input')); toast(`${people.length} peserta diimpor.`); }; r.readAsText(f); e.target.value = '';
+});
+const waEl = $('wa'); waEl.value = state.wa;
+waEl.addEventListener('input', () => { state.wa = waEl.value; persist(); updateWaPreview(); renderRows(); });
+document.querySelectorAll('#waChips .chip-btn').forEach(b => b.addEventListener('click', () => {
+  const s = waEl.selectionStart ?? waEl.value.length, e2 = waEl.selectionEnd ?? s;
+  waEl.setRangeText(b.dataset.ins, s, e2, 'end'); waEl.focus(); waEl.dispatchEvent(new Event('input'));
+}));
+const autoEl = $('autoDl'); autoEl.checked = !!state.autoDl;
+autoEl.addEventListener('change', () => { state.autoDl = autoEl.checked; persist(); });
+
+function loadImg(src){ return new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+function readFile(f){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
+// Perkecil gambar agar ringan disimpan; untuk tanda tangan, latar putih bisa dibuat transparan
+async function prepImage(file, maxSide, whiteToAlpha){
+  const src = await readFile(file);
+  if (/svg/.test(file.type) && !whiteToAlpha) return src;
+  const im = await loadImg(src); if (!im) { toast('Gambar tidak bisa dibaca.'); return null; }
+  const k = Math.min(1, maxSide / Math.max(im.width, im.height));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height);
+  if (whiteToAlpha){ const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4){ const m = Math.min(p[i], p[i + 1], p[i + 2]); if (m > 225) p[i + 3] = 0; else if (m > 180) p[i + 3] = Math.round(p[i + 3] * (225 - m) / 45); } x.putImageData(d, 0, 0); }
+  return c.toDataURL('image/png');
+}
+async function syncLogos(){
+  logoImgs = await Promise.all(state.logos.map(loadImg));
+  const box = $('logoList'); box.textContent = '';
+  state.logos.forEach((src, j) => {
+    const it = document.createElement('div'); it.className = 'logo-item';
+    const pv = document.createElement('div'); pv.className = 'logo-prev'; const im = document.createElement('img'); im.src = src; im.alt = 'Logo ' + (j + 1); pv.append(im);
+    const bar = document.createElement('div'); bar.className = 'mini';
+    const mk = (t, lab, fn, dis) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn xs'; b.textContent = t; b.setAttribute('aria-label', lab); b.disabled = !!dis; b.addEventListener('click', fn); bar.append(b); };
+    mk('‹', 'Geser logo ke kiri', () => moveLogo(j, -1), j === 0);
+    mk('×', 'Hapus logo', () => { state.logos.splice(j, 1); persist(); syncLogos(); });
+    mk('›', 'Geser logo ke kanan', () => moveLogo(j, 1), j === state.logos.length - 1);
+    it.append(pv, bar); box.append(it);
+  });
+  if (!state.logos.length){ const e = document.createElement('div'); e.className = 'logo-prev'; e.textContent = 'Tanpa logo'; box.append(e); }
+  $('logoAdd').classList.toggle('is-off', state.logos.length >= 4);
+  rerenderSoon();
+}
+function moveLogo(j, d){ const a = state.logos, t = a[j]; a[j] = a[j + d]; a[j + d] = t; persist(); syncLogos(); }
+$('logoInput').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for (const f of files){ if (state.logos.length >= 4){ toast('Maksimal 4 logo.'); break; } const s = await prepImage(f, 600, false); if (s) state.logos.push(s); }
+  persist(); syncLogos();
+});
+async function syncTtd(){
+  ttdImgs = await Promise.all(state.ttd.map(loadImg));
+  for (let n = 1; n <= 3; n++){
+    const pv = $('ttdPrev' + n); pv.textContent = '';
+    const src = state.ttd[n - 1];
+    if (src){ const im = document.createElement('img'); im.src = src; im.alt = 'Tanda tangan ' + n; pv.append(im); } else pv.textContent = 'Tanpa TTD';
+    $('ttdDel' + n).hidden = !src;
+  }
+  rerenderSoon();
+}
+for (let n = 1; n <= 3; n++){
+  $('ttdInput' + n).addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const s = await prepImage(f, 700, $('ttdClean').checked); if (s){ state.ttd[n - 1] = s; persist(); syncTtd(); }
+  });
+  $('ttdDel' + n).addEventListener('click', () => { state.ttd[n - 1] = null; persist(); syncTtd(); });
+}
+
+/* ---------- boot ---------- */
+buildStyles();
+reparse();
+syncLogos(); syncTtd();
+renderPreview(); renderRows(); refreshSel();
+const fontSpecs = ['700 40px Cinzel', '600 40px Cinzel', '40px "Great Vibes"', '700 40px "Playfair Display"', 'italic 500 40px "Playfair Display"', '800 40px Montserrat', '600 40px Montserrat', '400 40px Montserrat', '700 40px Fredoka', '500 40px Fredoka', '400 40px "Plus Jakarta Sans"', '500 40px "Plus Jakarta Sans"', '700 40px "Plus Jakarta Sans"'];
+if (document.fonts && document.fonts.load){
+  Promise.race([Promise.all(fontSpecs.map(f => document.fonts.load(f).catch(() => {}))), new Promise(r => setTimeout(r, 5000))])
+    .then(() => { renderPreview(); renderThumbs(); });
+}
+(async () => {
+  if (!(window.claude && window.claude.use)) dl = { native: true };
+  else { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
+  $('dlStatus').textContent = dl ? '' : 'Unduhan tidak tersedia di tampilan ini.';
+  updateSendLinks();
+})();
+})();
+</script>
+
+</body>
+</html>
